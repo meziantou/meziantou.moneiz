@@ -115,7 +115,7 @@ public sealed partial class DatabaseProvider(NavigationManager navigationManager
         var revision = database.Revision;
         var bytes = database.Export();
 
-        await GlobalInterop.ExportToFile(MoneizDownloadFileName, bytes);
+        GlobalInterop.ExportToFile(MoneizDownloadFileName, bytes);
         await MarkAsSynchronized(database, revision);
     }
 

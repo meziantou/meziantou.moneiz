@@ -9,11 +9,11 @@ public static partial class GlobalInterop
     [JSImport("globalThis.confirm")]
     public static partial bool Confirm(string message);
 
-    [JSImport("globalThis.confirm")]
+    [JSImport("globalThis.alert")]
     public static partial void Alert(string message);
 
     [JSImport("globalThis.MoneizDownloadFile")]
-    public static partial Task ExportToFile(string filename, byte[] content);
+    public static partial void ExportToFile(string filename, byte[] content);
 
     [JSImport("globalThis.MoneizSetValue")]
     public static partial Task SetValue(string name, string? value);
