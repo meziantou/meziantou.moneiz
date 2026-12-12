@@ -1,0 +1,11 @@
+{
+  "name": "meziantou-moneiz",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./artifacts/publish/wwwroot",
+    // Don't redirect /index.html to /: the service worker caches it, and browsers reject redirected responses for navigations
+    "html_handling": "none",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "moneiz2.meziantou.net", "custom_domain": true }]
+}

@@ -138,4 +138,25 @@ public sealed class EndToEndTests
         await Expect(app.GetTransactionRow("Grocery")).ToHaveCountAsync(1, cancellationToken: XunitCancellationToken);
         await app.ExpectBalancesAsync(today: 70m, all: 70m, reconciled: 100m, @checked: 100m);
     }
+
+    [Fact]
+    public async Task ExportToFile_DownloadsDatabaseAndClearsLocalChangesIndicator()
+    {
+        await using var app = await MoneizApp.StartAsync(Today);
+        await app.CreateAccountAsync("Checking", 100m);
+
+        await app.LocalChangesIndicator.ClickAsync(cancellationToken: XunitCancellationToken);
+        await app.Page.GetByRole("button", "Export", new GetByRoleOptions { Exact = true }).ClickAsync(cancellationToken: XunitCancellationToken);
+
+        await Expect(app.LocalChangesIndicator).ToHaveCountAsync(0, cancellationToken: XunitCancellationToken);
+        await Expect(app.Page.Locator("#blazor-error-ui")).ToBeHiddenAsync(cancellationToken: XunitCancellationToken);
+        var download = Assert.Single(app.Downloads);
+        Assert.Equal("moneiz.db", download.Filename);
+        Assert.True(download.Resource.ContentBytes is { Length: > 0 });
+
+        // The cleared indicator is persisted
+        await app.RestartAsync();
+        await Expect(app.Page.Locator(".widget-accounts-summary").Filter(new LocatorFilterOptions { HasText = "Checking" })).ToBeVisibleAsync(cancellationToken: XunitCancellationToken);
+        await Expect(app.LocalChangesIndicator).ToHaveCountAsync(0, cancellationToken: XunitCancellationToken);
+    }
 }

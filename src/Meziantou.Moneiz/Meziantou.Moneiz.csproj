@@ -9,6 +9,11 @@
     <RunAOTCompilation Condition="$(Configuration) == 'Release'">true</RunAOTCompilation>
     <InvariantTimezone>true</InvariantTimezone>
 
+    <!-- Unused telemetry: keeps dotnet.native.wasm below the 25 MiB per-file limit of Cloudflare Workers -->
+    <EventSourceSupport>false</EventSourceSupport>
+    <MetricsSupport>false</MetricsSupport>
+    <HttpActivityPropagationSupport>false</HttpActivityPropagationSupport>
+
     <!-- Needed to compare strings-->
     <InvariantGlobalization>false</InvariantGlobalization>
 
@@ -44,11 +49,6 @@
 
   <ItemGroup>
     <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Remove="staticwebapp.config.json" />
-    <None Include="staticwebapp.config.json" />
   </ItemGroup>
 
   <ItemGroup>
