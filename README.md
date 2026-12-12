@@ -31,7 +31,7 @@ To test the published site locally:
 ```bash
 dotnet publish src/Meziantou.Moneiz/Meziantou.Moneiz.csproj --configuration Release --output artifacts/publish
 npm ci
-npx wrangler dev
+npm run wrangler -- dev
 ```
 
 Every push to `main` is deployed by the [CI workflow](.github/workflows/publish.yml). The other branches only run `wrangler deploy --dry-run`, which fails if a file exceeds the 25 MiB limit of Cloudflare Workers. The deployment requires the `CLOUDFLARE_API_TOKEN` repository secret, a Cloudflare API token created from the "Edit Cloudflare Workers" template, with access to the `meziantou.net` zone.
