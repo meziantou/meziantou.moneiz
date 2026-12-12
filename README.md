@@ -30,6 +30,7 @@ To test the published site locally:
 
 ```bash
 dotnet publish src/Meziantou.Moneiz/Meziantou.Moneiz.csproj --configuration Release --output artifacts/publish
+npm ci
 npx wrangler dev
 ```
 
