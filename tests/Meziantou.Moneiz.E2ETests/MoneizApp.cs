@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Reflection;
 using Meziantou.AspNetCore.Testing;
@@ -44,6 +45,7 @@ internal sealed class MoneizApp : IAsyncDisposable
                 // Shared by the pages, so the data survives a restart of the application
                 IndexedDB = _indexedDB,
                 UserPromptHandler = OnUserPrompt,
+                DownloadStarted = (_, download) => Downloads.Enqueue(download),
             },
         });
     }
@@ -54,6 +56,12 @@ internal sealed class MoneizApp : IAsyncDisposable
 
     /// <summary>Gets the messages of the confirm() dialogs, in the order they were shown.</summary>
     public List<string> ConfirmMessages { get; } = [];
+
+    /// <summary>Gets the files downloaded by the application, in the order they were downloaded.</summary>
+    public ConcurrentQueue<Download> Downloads { get; } = new();
+
+    /// <summary>Gets the link of the header shown when the database has changes that are not exported.</summary>
+    public Locator LocalChangesIndicator => Page.Locator("a.database-not-exported");
 
     public static async Task<MoneizApp> StartAsync(DateOnly today)
     {
