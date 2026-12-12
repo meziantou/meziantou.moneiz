@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "30 1 * * *"
 
+env:
+  DO_NOT_TRACK: 1
+
 jobs:
   close-issues:
     runs-on: ubuntu-latest
