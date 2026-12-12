@@ -7,7 +7,5 @@
     "html_handling": "none",
     "not_found_handling": "single-page-application"
   },
-  // To serve the live domain, replace "workers_dev" with the "routes" line
-  "workers_dev": true
-  // "routes": [{ "pattern": "moneiz2.meziantou.net", "custom_domain": true }]
+  "routes": [{ "pattern": "moneiz2.meziantou.net", "custom_domain": true }]
 }
