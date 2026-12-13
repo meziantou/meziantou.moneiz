@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Reflection;
 using Meziantou.AspNetCore.Testing;
 using Meziantou.Framework.WebPlatform.Dom;
-using Meziantou.Framework.WebPlatform.Wasmtime;
+using Meziantou.Framework.WebPlatform.Wasm;
 using Microsoft.Extensions.Time.Testing;
 using static Meziantou.AspNetCore.Testing.Expectations;
 
@@ -11,7 +11,7 @@ namespace Meziantou.Moneiz.E2ETests;
 
 /// <summary>
 /// The published Moneiz application, running in the browser engine of Meziantou.Framework.WebPlatform:
-/// the .NET WebAssembly runtime runs in Wasmtime, the data is stored by localforage in an in-memory IndexedDB.
+/// the .NET WebAssembly runtime runs in Meziantou.Framework.WasmEngine, the data is stored by localforage in an in-memory IndexedDB.
 /// </summary>
 internal sealed class MoneizApp : IAsyncDisposable
 {
@@ -19,7 +19,7 @@ internal sealed class MoneizApp : IAsyncDisposable
     private static readonly TimeSpan BootTimeout = TimeSpan.FromSeconds(120);
     private static readonly string AppPath = typeof(MoneizApp).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single(a => a.Key == "MoneizAppPath").Value!;
 
-    private readonly WasmtimeRuntime _wasmRuntime = new(new WasmtimeRuntimeOptions());
+    private readonly WasmWebAssemblyRuntime _wasmRuntime = new();
     private readonly InMemoryIndexedDBBackend _indexedDB = new();
     private readonly Queue<bool> _confirmAnswers = new();
     private readonly WebAppBrowser _browser;
