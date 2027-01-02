@@ -10,7 +10,7 @@
     <PackageVersion Include="Meziantou.Framework" Version="7.0.2" />
     <PackageVersion Include="Meziantou.Framework.Charts" Version="1.0.19" />
     <PackageVersion Include="Meziantou.Framework.RelativeDate" Version="4.0.9" />
-    <PackageVersion Include="Meziantou.Framework.Scheduling" Version="4.1.13" />
+    <PackageVersion Include="Meziantou.Framework.Scheduling" Version="5.0.0" />
     <PackageVersion Include="Meziantou.Framework.SimpleQueryLanguage" Version="2.0.10" />
     <PackageVersion Include="Meziantou.Framework.ValueStopwatch" Version="3.0.4" />
     <PackageVersion Include="Meziantou.Framework.WebPlatform.Wasm" Version="1.0.19" />
